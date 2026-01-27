@@ -58,8 +58,8 @@ class InboundsController < ApplicationController
             inbound,
             include: [ :inbound_line_items ]
         ).serializable_hash
-        rescue ActiveRecord::RecordInvalid => e
-            render json: { errors: [ e.message ] }, status: :unprocessable_entity
+    rescue ActiveRecord::RecordInvalid => e
+        render json: { errors: [ e.message ] }, status: :unprocessable_entity
     end
 
     private
