@@ -3,7 +3,7 @@ class InboundsController < ApplicationController
         inbounds = Inbound.includes(inbound_line_items: :product).all
         render json: InboundSerializer.new(
             inbounds,
-            include: [:inbound_line_items]
+            include: [ :inbound_line_items ]
         ).serializable_hash
     end
 
@@ -11,8 +11,8 @@ class InboundsController < ApplicationController
         inbound = Inbound.includes(inbound_line_items: :product).find(params[:id])
         render json: InboundSerializer.new(
             inbound,
-            include: [:inbound_line_items]
-        ).serializable_hash    
+            include: [ :inbound_line_items ]
+        ).serializable_hash
     end
 
     def create
@@ -22,7 +22,7 @@ class InboundsController < ApplicationController
         if inbound.save
             render json: InboundSerializer.new(
                 inbound,
-                include: [:inbound_line_items]
+                include: [ :inbound_line_items ]
             ).serializable_hash, status: :created
         else
             render json: { errors: inbound.errors.full_messages }, status: :unprocessable_entity
@@ -35,10 +35,10 @@ class InboundsController < ApplicationController
         if inbound.update(inbound_params)
             render json: InboundSerializer.new(
                 inbound,
-                include: [:inbound_line_items]
+                include: [ :inbound_line_items ]
             ).serializable_hash
         else
-            render json: { errors: inbound.errors.full_messages}, status: :unprocessable_entity
+            render json: { errors: inbound.errors.full_messages }, status: :unprocessable_entity
         end
     end
 
@@ -56,10 +56,10 @@ class InboundsController < ApplicationController
 
         render json: InboundSerializer.new(
             inbound,
-            include: [:inbound_line_items]
+            include: [ :inbound_line_items ]
         ).serializable_hash
         rescue ActiveRecord::RecordInvalid => e
-            render json: { errors: [e.message]}, status: :unprocessable_entity
+            render json: { errors: [ e.message ] }, status: :unprocessable_entity
     end
 
     private
@@ -68,7 +68,7 @@ class InboundsController < ApplicationController
        params.require(:inbound).permit(
         :reference_number,
         :status,
-        inbound_line_items_attributes: [:product_id, :quantity]
-       ) 
+        inbound_line_items_attributes: [ :product_id, :quantity ]
+       )
     end
 end
