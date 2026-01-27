@@ -1,0 +1,21 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  host: <%= ENV.fetch("DB_HOST", "localhost") %>
+  username: <%= ENV.fetch("DB_USERNAME", "atharvagaikwad") %>
+  password: <%= ENV.fetch("DB_PASSWORD", "") %>
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS", 5) %>
+
+development:
+  <<: *default
+  database: lite_wms_development
+
+test:
+  <<: *default
+  database: lite_wms_test
+
+production:
+  <<: *default
+  database: lite_wms_production
+  username: <%= ENV["LITE_WMS_DATABASE_USERNAME"] %>
+  password: <%= ENV["LITE_WMS_DATABASE_PASSWORD"] %>
