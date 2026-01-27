@@ -1,8 +1,8 @@
 class OrderLineItemSerializer
-	include JSONAPI::Serializer
-	
-	set_type :order
-	attributes :quantity
+  include JSONAPI::Serializer
 
-	belongs_to :product
+  set_type :order
+  attributes :quantity
+
+  belongs_to :product
 end

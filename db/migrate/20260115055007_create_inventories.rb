@@ -9,6 +9,6 @@ class CreateInventories < ActiveRecord::Migration[8.1]
     end
 
     # add_index :inventories, :product_id, :unique: true
-    #Ex:- add_index("admin_users", "username")
+    # Ex:- add_index("admin_users", "username")
   end
 end

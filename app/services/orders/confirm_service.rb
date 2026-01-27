@@ -24,7 +24,7 @@ class Orders::ConfirmService
             inventory = product&.inventory.lock!
 
             if inventory.nil?
-                raise "Not enough inv for pro #{product.name}" + 
+                raise "Not enough inv for pro #{product.name}" +
                 "(req #{requested_qty}, availsble #{inventory.available_quantity})"
             end
 
@@ -35,9 +35,8 @@ class Orders::ConfirmService
             if requested_qty > available
                  raise "Not enough inventory for product #{product.name} " +
               "(requested #{requested_qty}, available #{inventory.available_quantity})"
-            
-            end
 
+            end
         end
     end
 

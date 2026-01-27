@@ -15,7 +15,7 @@ class OrdersController < ApplicationController
       include: [
         :order_line_items,
         :"order_line_items.product",
-        :"order_line_items.product.inventory",
+        :"order_line_items.product.inventory"
       ],
     ).serializable_hash
   end
@@ -24,7 +24,7 @@ class OrdersController < ApplicationController
     order = Order.includes(order_line_items: :product).find(params[:id])
     render json: OrderSerializer.new(
       order,
-      include: [:order_line_items],
+      include: [ :order_line_items ],
     ).serializable_hash
   end
 
@@ -35,7 +35,7 @@ class OrdersController < ApplicationController
     if order.save
       render json: OrderSerializer.new(
         order,
-        include: [:order_line_items],
+        include: [ :order_line_items ],
       ).serializable_hash, status: :created
     else
       render json: { errors: order.errors.full_messages }, status: :unprocessable_entity
@@ -48,7 +48,7 @@ class OrdersController < ApplicationController
     if order.update(order_params)
       render json: OrderSerializer.new(
         order,
-        include: [:order_line_items],
+        include: [ :order_line_items ],
       ).serializable_hash
     else
       render json: { errors: order.errors.full_messages }, status: :unprocessable_entity
@@ -69,10 +69,10 @@ class OrdersController < ApplicationController
 
     render json: OrderSerializer.new(
       order,
-      include: [:order_line_items],
+      include: [ :order_line_items ],
     ).serializable_hash
   rescue StandardError => e
-    render json: { errors: [e.message] }, status: :unprocessable_entity
+    render json: { errors: [ e.message ] }, status: :unprocessable_entity
   end
 
   private
@@ -81,7 +81,7 @@ class OrdersController < ApplicationController
     params.require(:order).permit(
       :order_number,
       :status,
-      order_line_items_attributes: [:product_id, :quantity],
+      order_line_items_attributes: [ :product_id, :quantity ],
     )
   end
 end
