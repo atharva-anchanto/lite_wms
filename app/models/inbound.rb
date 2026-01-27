@@ -13,7 +13,5 @@ class Inbound < ApplicationRecord
     return unless saved_change_to_status? && completed?
 
     Rails.logger.info "Inbound #{id} (#{reference_number}) was completed"
-  
   end
-
 end

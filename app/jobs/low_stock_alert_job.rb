@@ -3,7 +3,7 @@ class LowStockAlertJob < ApplicationJob
 
   def perform(inventory_id)
     inventory = Inventory.find(inventory_id)
-    
+
     return unless inventory.low_stock?
 
     Rails.logger.warn(
@@ -12,6 +12,5 @@ class LowStockAlertJob < ApplicationJob
       "#{inventory.available_quantity}/#{inventory.total_quantity} " +
       "(threshold: #{inventory.low_stock_threshold})"
     )
-
   end
 end

@@ -1,12 +1,12 @@
 class ProductsController < ApplicationController
   def index
     products = Product.includes(:inventory).all
-    render json: ProductSerializer.new(products, include: [:inventory]).serializable_hash
+    render json: ProductSerializer.new(products, include: [ :inventory ]).serializable_hash
   end
 
   def show
     product = Product.includes(:inventory).find(params[:id])
-    render json: ProductSerializer.new(product, include: [inventory]).serializable_hash
+    render json: ProductSerializer.new(product, include: [ inventory ]).serializable_hash
   end
 
   def create
@@ -30,4 +30,3 @@ class ProductsController < ApplicationController
     params.require(:product).permit(:name, :sku)
   end
 end
-

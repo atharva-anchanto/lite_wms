@@ -3,10 +3,10 @@ class Inventory < ApplicationRecord
 
   validates :total_quantity,
             :available_quantity,
-            numericality: {only_integer: true}
-  
+            numericality: { only_integer: true }
+
   validates :available_quantity,
-            numericality: {greater_than_or_equal_to: 0}
+            numericality: { greater_than_or_equal_to: 0 }
 
   validates :product_id,
             uniqueness: true
@@ -16,16 +16,13 @@ class Inventory < ApplicationRecord
 
   def low_stock?
     available_quantity < low_stock_threshold
-  
   end
 
   private
 
   def check_low_stock
     LowStockAlertJob.perform_later(self.id) if low_stock?
-  
   end
-  
 end
 
 
